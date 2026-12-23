@@ -1,7 +1,7 @@
 {
   "name": "dsh-gloss",
-  "version": "0.1.0",
-  "description": "Select-to-look-up English terms in DeepSeek Harness conversations: instant IPA and Chinese technical definitions from a free online dictionary, with technical senses ranked first and an offline fallback.",
+  "version": "0.2.0",
+  "description": "Select-to-look-up English terms in DeepSeek Harness conversations: instant context-aware 2-4 character Chinese technical glosses, zero model latency on the visible path, compact popup, offline fallback, and zero config changes.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
