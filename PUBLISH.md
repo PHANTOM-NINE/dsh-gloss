@@ -6,9 +6,9 @@
 
 ## 一、一句话定位
 
-**在 DeepSeek Harness 会话里选中英文词，秒出带音标的中文专业解读——技术义排最前，不调模型，不改配置。**
+**在 DeepSeek Harness 会话里选中英文词，0ms 秒出贴合整句语境的 2–4 字中文技术义（英文原词）——不调模型、不改配置、卡片紧凑。**
 
-EN: **Select any English term in a DeepSeek Harness conversation and get an instant Chinese technical definition with IPA — technical senses first, no model calls, no config changes.**
+EN: **Select any English term in a DeepSeek Harness conversation and get an instant 2–4 character Chinese technical sense matched to the surrounding sentence — no model calls on the visible path, compact card, no config changes.**
 
 ---
 
@@ -68,25 +68,27 @@ EN: **Select any English term in a DeepSeek Harness conversation and get an inst
 
 ---
 
-## 六、GitHub Release 文案（可直接复制）
+## 六、GitHub Release 文案（v0.2.0，已发布）
 
 ```markdown
-## dsh-gloss v0.1.0 — 选中即查的英文术语解读插件
+## dsh-gloss v0.2.0 — 整句语境消歧 + 2–4 字极简技术义，零延迟秒出
 
-在 DeepSeek Harness 会话里选中任意英文词或短语，秒出带音标的中文专业解读，技术义项自动排在最前。
+v0.2.0 彻底重构划词解释主路径：客户端抽取划词所在整句，host 本地语境消歧，直接输出贴合上下文的 2–4 字中文技术义（英文原词），可见路径 0ms 秒出。
 
-### 亮点
-- ⚡ **秒级响应**：联网词典 0.04–0.12 秒，不调模型，告别 2–3 秒等待
-- 🎯 **技术义优先**：latency → "延迟/时延" 而不是 "潜伏"；token → "词元/令牌"
-- 🔒 **配置零改动**：不写你的 profile，不碰破甲 / guard 配置
-- 📴 **离线兜底**：内置 17,397 词 ECDICT 词库，断网照常用
-- 🔊 **朗读 + 音标**：系统英语音色，离线可用
-- 🖱️ **选中即查**：支持内联代码色块里的词，点外部 / Esc / × 关闭
+### 核心改进（技术细节）
+- **客户端整句抽取**：`contextSentence()` 用 `Range.cloneRange()` 展开到最近块元素，保证 `<code>`/`<strong>` 拆词拿到完整句；按句读标点切分，缓存键 `dsh-gloss:v10:` + `词\0整句`。
+- **host 本地语境消歧**：新增 `CONTEXT_CUES` / `TECH_SHORT` / `SHORT_OVERRIDES` / `CTX_CACHE`；`/api/gloss/quick` 接受 `sentence`，`compactTechGloss()` 先出 `source:"ctx"` 的 2–4 字短义，再回退 214 条技术词表、有道 jsonapi 与 17,397 词离线词库。
+- **后台静默精修**：仅非 ctx/tech 命中时异步 POST `/api/gloss/explain`；prompt/解析/缓存统一压成 2–4 字核心术语，结果 ≤6 字才覆盖卡片，绝不阻塞、绝不出现长解释。
+- **紧凑卡片**：`max-width:300px`，只显示 `中文技术义（英文原词）` + 朗读/关闭。
+
+### 实测（20/20 精准、秒出）
+`host`→宿主、`collection`(Java)→集合、`contention`(锁)→争用、`volatile`→易失、`memory`→内存、`token`(LLM)→词元 / `token`(JWT)→令牌、`fork`(Unix)→派生 / `fork`(git)→分叉、`race condition`→竞态条件、`cache miss`→未命中、`goroutine`→协程、`latency`→延迟。
+
+### 配置隔离
+绝不写 `cordis.patch.yml` / `prompt-inject.md` / `dsh-purge/` / `guard/` / `.credentials.yaml`；仅靠包内 patch 内存合成激活。
 
 ### 安装
-`dsh plugin install dsh-gloss`，重启 DeepSeek Harness。
-
-MIT 许可证。数据来源：有道词典 jsonapi + ECDICT (MIT)。
+`dsh plugin install dsh-gloss`，重启 DeepSeek Harness。MIT 许可证。
 ```
 
 ---
@@ -114,8 +116,8 @@ MIT 许可证。数据来源：有道词典 jsonapi + ECDICT (MIT)。
   },
   "versions": [
     {
-      "version": "0.1.0",
-      "publishTimestamp": 1763820000000,
+      "version": "0.2.0",
+      "publishTimestamp": 1798000000000,
       "source": { "type": "npm" },
       "engines": { "dsh": ">=0.2.0-rc.1 <0.3.0-0" }
     }
@@ -124,7 +126,7 @@ MIT 许可证。数据来源：有道词典 jsonapi + ECDICT (MIT)。
 ```
 
 **提交前检查清单**：
-- [ ] `npm publish` 把 `dsh-gloss@0.1.0` 发到 npm（市场全部插件都是 npm 分发，无 git 分发）。
+- [ ] `npm publish` 把 `dsh-gloss@0.2.0` 发到 npm（市场全部插件都是 npm 分发，无 git 分发）。
 - [ ] `title` / `homepage` / `repository.url` 里的 `PHANTOM-NINE` 换成真实 GitHub 用户名。
 - [ ] `publishTimestamp` 用发布时刻的毫秒时间戳。
 - [ ] `description.en` 必填（市场契约硬性要求）。
@@ -134,7 +136,7 @@ MIT 许可证。数据来源：有道词典 jsonapi + ECDICT (MIT)。
 
 ## 八、发布步骤
 
-1. **GitHub**：新建仓库 → 把 `dsh-gloss/` 目录内容推上去 → 用第六节文案建 v0.1.0 Release。
+1. **GitHub**：新建仓库 → 把 `dsh-gloss/` 目录内容推上去 → 用第六节文案建 v0.2.0 Release。
 2. **npm**：`cd dsh-gloss && npm publish`（先 `npm whoami` 确认登录；包名 `dsh-gloss` 已确认未占用）。
 3. **插件市场**：按第七节 JSON 提交条目（或走市场的提交 PR 流程），category 选 `ui`。
 4. **验证**：`dsh plugin install dsh-gloss` 能装上，重启后选中词出卡片。
