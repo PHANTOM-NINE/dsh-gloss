@@ -1,5 +1,5 @@
 {
-  "name": "dsh-gloss",
+  "name": "@phantom-nine/dsh-gloss",
   "version": "0.2.0",
   "description": "Select-to-look-up English terms in DeepSeek Harness conversations: instant context-aware 2-4 character Chinese technical glosses, zero model latency on the visible path, compact popup, offline fallback, and zero config changes.",
   "type": "module",
@@ -47,5 +47,8 @@
     "translation",
     "vocabulary",
     "english"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

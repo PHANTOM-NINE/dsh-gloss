@@ -88,7 +88,7 @@ v0.2.0 彻底重构划词解释主路径：客户端抽取划词所在整句，h
 绝不写 `cordis.patch.yml` / `prompt-inject.md` / `dsh-purge/` / `guard/` / `.credentials.yaml`；仅靠包内 patch 内存合成激活。
 
 ### 安装
-`dsh plugin install dsh-gloss`，重启 DeepSeek Harness。MIT 许可证。
+`dsh plugin install @phantom-nine/dsh-gloss`，重启 DeepSeek Harness。MIT 许可证。
 ```
 
 ---
@@ -100,11 +100,11 @@ v0.2.0 彻底重构划词解释主路径：客户端抽取划词所在整句，h
 
 ```json
 {
-  "name": "dsh-gloss",
+  "name": "@phantom-nine/dsh-gloss",
   "title": "PHANTOM-NINE/dsh-gloss",
   "description": {
-    "en": "Select-to-look-up English terms in DeepSeek Harness: instant IPA and Chinese technical definitions from a free online dictionary, technical senses ranked first, offline fallback, zero config changes.",
-    "zh": "在 DeepSeek Harness 会话中选中英文词即查：联网词典秒出音标与中文专业解读，技术义排最前，离线兜底，零配置且不改用户配置。"
+    "en": "Select-to-look-up English terms in DeepSeek Harness: instant context-aware 2-4 character Chinese technical glosses, zero model latency on the visible path, offline fallback, and zero config changes.",
+    "zh": "在 DeepSeek Harness 会话中选中英文词即查：整句语境消歧、2–4 字极简技术义、零延迟秒出，离线兜底且不改用户配置。"
   },
   "homepage": "https://awesome-dsh-plugin.com/p/PHANTOM-NINE/dsh-gloss/",
   "repository": { "url": "https://github.com/PHANTOM-NINE/dsh-gloss" },
@@ -126,7 +126,7 @@ v0.2.0 彻底重构划词解释主路径：客户端抽取划词所在整句，h
 ```
 
 **提交前检查清单**：
-- [ ] `npm publish` 把 `dsh-gloss@0.2.0` 发到 npm（市场全部插件都是 npm 分发，无 git 分发）。
+- [ ] `npm publish` 把 `@phantom-nine/dsh-gloss@0.2.0` 发到 npm（市场全部插件都是 npm 分发，无 git 分发）。
 - [ ] `title` / `homepage` / `repository.url` 里的 `PHANTOM-NINE` 换成真实 GitHub 用户名。
 - [ ] `publishTimestamp` 用发布时刻的毫秒时间戳。
 - [ ] `description.en` 必填（市场契约硬性要求）。
@@ -137,9 +137,9 @@ v0.2.0 彻底重构划词解释主路径：客户端抽取划词所在整句，h
 ## 八、发布步骤
 
 1. **GitHub**：新建仓库 → 把 `dsh-gloss/` 目录内容推上去 → 用第六节文案建 v0.2.0 Release。
-2. **npm**：`cd dsh-gloss && npm publish`（先 `npm whoami` 确认登录；包名 `dsh-gloss` 已确认未占用）。
+2. **npm**：`cd dsh-gloss && npm publish --access public`（先 `npm whoami` 确认登录 `phantom-nine`；包名 `@phantom-nine/dsh-gloss` 已确认未占用）。
 3. **插件市场**：按第七节 JSON 提交条目（或走市场的提交 PR 流程），category 选 `ui`。
-4. **验证**：`dsh plugin install dsh-gloss` 能装上，重启后选中词出卡片。
+4. **验证**：`dsh plugin install @phantom-nine/dsh-gloss` 能装上，重启后选中词出卡片。
 
 ---
 

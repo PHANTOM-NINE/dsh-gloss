@@ -85,7 +85,7 @@ JWT token 放在 Authorization 请求头里鉴权。
 ## 安装
 
 ```bash
-dsh plugin install dsh-gloss
+dsh plugin install @phantom-nine/dsh-gloss
 ```
 
 本地开发安装：在桌面 profile 目录执行
@@ -193,7 +193,7 @@ Activation comes entirely from the **bundled** `cordis.patch.yml` (`dsh.bundle.p
 ## Install
 
 ```bash
-dsh plugin install dsh-gloss
+dsh plugin install @phantom-nine/dsh-gloss
 ```
 
 For local development, in the desktop profile directory:
